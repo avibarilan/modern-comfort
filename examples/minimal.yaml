@@ -1,0 +1,6 @@
+# The whole dashboard: everything is found automatically from your areas.
+views:
+  - title: Home
+    type: panel
+    cards:
+      - type: custom:modern-comfort

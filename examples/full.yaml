@@ -1,0 +1,69 @@
+# Everything listed by hand. When "rooms" is set, nothing is found automatically.
+views:
+  - title: Home
+    type: panel
+    cards:
+      - type: custom:modern-comfort
+        weather: weather.home
+        people:
+          - name: Anna
+            entity: person.anna
+          - name: David
+            entity: person.david
+        vacuum: vacuum.robot_vacuum
+        guest_mode: input_boolean.guest_mode
+        modes:
+          vacation: input_boolean.vacation_mode
+        house:
+          - title: Modes
+            items:
+              - name: Guest Mode
+                entity: input_boolean.guest_mode
+                icon: mdi:account-multiple
+                color: purple
+        news:
+          name: BBC
+          entity: event.bbc_news
+          after: "20:00"
+          before: "05:00"
+        speakers:
+          - name: Living Room Speaker
+            entities: [media_player.living_room_speaker, media_player.living_room_speaker_2]
+        rooms:
+          - name: Living Room
+            icon: mdi:sofa
+            light: light.living_room_lights          # press and hold the card: all lights
+            icon_light: light.living_room_main       # tap the icon: main light
+            temperature: sensor.living_room_temperature
+            humidity: sensor.living_room_humidity
+            badges:
+              - entity: climate.living_room_ac
+            devices:
+              - name: Main Light
+                entity: light.living_room_main
+              - name: AC
+                entity: climate.living_room_ac
+              - name: TV
+                entity: media_player.living_room_tv
+                type: tv
+              - name: Front Door
+                entity: binary_sensor.front_door
+                type: door
+          - name: Kitchen
+            icon: mdi:silverware-fork-knife
+            temperature: sensor.kitchen_temperature
+            devices:
+              - name: Dishwasher
+                entity: sensor.dishwasher_operation_state
+                type: progress                       # Home Connect appliance
+                progress: sensor.dishwasher_program_progress
+                stop: button.dishwasher_stop_program
+          - name: Garden
+            icon: mdi:flower
+            garden: true
+            temperature: weather.home
+            toggle: switch.garden_irrigation
+            devices:
+              - name: Irrigation
+                entity: switch.garden_irrigation
+                type: irrigation
