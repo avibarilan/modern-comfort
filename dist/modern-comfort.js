@@ -1,4 +1,4 @@
-/* Modern Comfort v1.0.0 — a complete phone dashboard for Home Assistant.
+/* Modern Comfort v1.0.1 — a complete phone dashboard for Home Assistant.
    https://github.com/avibarilan/modern-comfort · MIT licence
    Builds itself from your areas, devices and people. Every setting is optional; see the README.
    Usage (one card filling a panel view):   type: custom:modern-comfort                                    */
@@ -1558,7 +1558,7 @@ el.shadowRoot.appendChild(st);
 }
 render() {
 const home = this.someoneHome(), r = this.shadowRoot;
-const main = this.header() + this.banner(home) + this.cats(home) + this.nowStrip(home) + this.favs() + this.rooms();
+const main = this.header() + this.banner(home) + this.nowStrip(home) + this.cats(home) + this.favs() + this.rooms();
 const data = this.sheetData();
 const c = r.querySelector(".content"), o = r.querySelector(".over");
 if (main !== this.mainHtml) {
@@ -2026,5 +2026,5 @@ if (fx && !fx.dataset.t) { fx.dataset.t = "1"; fx.style.setProperty("--t0", -per
 customElements.define(TAG, ModernComfort);
 window.customCards = window.customCards || [];
 window.customCards.push({ type: TAG, name: "Modern Comfort", description: "A complete phone dashboard that builds itself from your areas", preview: false });
-console.info("%c MODERN-COMFORT %c v1.0.0 ", "background:#1f2a44;color:#fff;border-radius:4px 0 0 4px;padding:2px 4px", "background:#ffc247;color:#1f2a44;border-radius:0 4px 4px 0;padding:2px 4px");
+console.info("%c MODERN-COMFORT %c v1.0.1 ", "background:#1f2a44;color:#fff;border-radius:4px 0 0 4px;padding:2px 4px", "background:#ffc247;color:#1f2a44;border-radius:0 4px 4px 0;padding:2px 4px");
 })();
