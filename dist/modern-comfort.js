@@ -1,4 +1,4 @@
-/* Modern Comfort v1.0.1 — a complete phone dashboard for Home Assistant.
+/* Modern Comfort v1.0.2 — a complete phone dashboard for Home Assistant.
    https://github.com/avibarilan/modern-comfort · MIT licence
    Builds itself from your areas, devices and people. Every setting is optional; see the README.
    Usage (one card filling a panel view):   type: custom:modern-comfort                                    */
@@ -1645,7 +1645,7 @@ this.overHtml = null;
     box-shadow:0 14px 28px -16px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.1),inset 0 1.5px 0 rgba(255,255,255,.14)}
   .night h2,.night .sub{color:#a9b4d4}.night .greet,.night .wx{color:#eef2ff}
   .night .av{background-color:#2a3358}.night .bd{box-shadow:0 0 0 2px #1c2246}.night .pp .sub{filter:brightness(1.9) saturate(1.2)}
-  .night .dark{background:#eef2ff;color:#1f2a44}
+  .night .dark{background:#eef2ff;color:#1f2a44}.night .g.hot{background:linear-gradient(100deg,#ffe07a,#ffc247 55%,#ffab2e)}.night .hot .sub{color:#6b3f00}
   .night .dot{background:rgba(255,255,255,.1);color:#9aa6c8;box-shadow:0 6px 14px -9px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.12)}
   .night .dot.on{background:#ffc247;color:#fff}.night .dot.blue{background:#3ea8f5;color:#fff}
   .night .pill,.night .x{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
@@ -1941,7 +1941,7 @@ this.np = document.createElement("div");
 this.np.className = "np";
 }
 const cats = this.shadowRoot.querySelector(".content > .cats");
-if (cats && cats.nextElementSibling !== this.np) cats.after(this.np);
+if (cats && cats.previousElementSibling !== this.np) cats.before(this.np); /* right above House / Lights / Climate */
 if (!customElements.get("mc-daylight-page")) { customElements.whenDefined("mc-daylight-page").then(() => this._h && this.render()); return; }
 const list = this.nowPlaying(), key = list.map((x) => x.entity).join(",");
 this.np.hidden = !list.length;
@@ -2001,7 +2001,7 @@ ev.stopPropagation(); ev.preventDefault();
 window.open(link, "_blank", "noopener");
 }, true);
 } else this.nwEl.hass = this._h;
-const prev = this.np && this.np.parentNode ? this.np : this.shadowRoot.querySelector(".content > .cats");
+const prev = this.shadowRoot.querySelector(".content > .cats");
 if (prev && prev.nextElementSibling !== this.nw) prev.after(this.nw);
 const tk = this.nwEl.shadowRoot && this.nwEl.shadowRoot.querySelector(".tk");
 this.nw.hidden = !tk || tk.classList.contains("hide");
@@ -2026,5 +2026,5 @@ if (fx && !fx.dataset.t) { fx.dataset.t = "1"; fx.style.setProperty("--t0", -per
 customElements.define(TAG, ModernComfort);
 window.customCards = window.customCards || [];
 window.customCards.push({ type: TAG, name: "Modern Comfort", description: "A complete phone dashboard that builds itself from your areas", preview: false });
-console.info("%c MODERN-COMFORT %c v1.0.1 ", "background:#1f2a44;color:#fff;border-radius:4px 0 0 4px;padding:2px 4px", "background:#ffc247;color:#1f2a44;border-radius:0 4px 4px 0;padding:2px 4px");
+console.info("%c MODERN-COMFORT %c v1.0.2 ", "background:#1f2a44;color:#fff;border-radius:4px 0 0 4px;padding:2px 4px", "background:#ffc247;color:#1f2a44;border-radius:0 4px 4px 0;padding:2px 4px");
 })();
